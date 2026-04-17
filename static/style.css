@@ -1,0 +1,133 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #0f172a;
+    color: #e2e8f0;
+    margin: 0;
+    padding: 0;
+}
+
+/* TÍTULO PRINCIPAL */
+h1 {
+    text-align: center;
+    padding: 20px;
+    color: #38bdf8;
+}
+
+/* SUBTÍTULOS */
+h2 {
+    text-align: center;
+    color: #f1f5f9;
+    margin-top: 20px;
+}
+
+/* FORMULÁRIO */
+form {
+    background-color: #1e293b;
+    padding: 20px;
+    margin: 20px auto;
+    width: 60%;
+    border-radius: 10px;
+    box-shadow: 0px 4px 10px rgba(0,0,0,0.3);
+}
+
+/* LABELS */
+label {
+    display: block;
+    margin-top: 10px;
+    font-weight: bold;
+    color: #cbd5e1;
+}
+
+/* INPUTS (CORRIGIDO PARA MELHOR LEITURA) */
+input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border-radius: 6px;
+    border: 1px solid #334155;
+    background-color: #1e293b;
+    color: white;
+}
+
+/* BOTÕES */
+button {
+    margin-top: 15px;
+    padding: 12px;
+    width: 100%;
+    border: none;
+    border-radius: 8px;
+    background-color: #38bdf8;
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background-color: #0ea5e9;
+    transform: scale(1.02);
+}
+
+/* BOTÃO RESET */
+a button {
+    background-color: #ef4444;
+    color: white;
+}
+
+a button:hover {
+    background-color: #dc2626;
+}
+
+/* LINHA */
+hr {
+    margin: 30px;
+    border: 1px solid #334155;
+}
+
+/* RESULTADOS (MELHOR VISIBILIDADE) */
+p {
+    text-align: center;
+    font-size: 18px;
+    color: #e2e8f0;
+    background-color: #1e293b;
+    padding: 10px;
+    width: 60%;
+    margin: 8px auto;
+    border-radius: 8px;
+}
+
+/* TABELA HISTÓRICO */
+table {
+    margin: 20px auto;
+    width: 90%;
+    border-collapse: collapse;
+    background-color: #1e293b;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* CELULAS */
+th, td {
+    border: 1px solid #334155;
+    padding: 10px;
+    text-align: center;
+}
+
+/* CABEÇALHO TABELA */
+th {
+    background-color: #0ea5e9;
+    color: black;
+    font-weight: bold;
+}
+
+/* LINHA MAIS VISÍVEL */
+td {
+    background-color: #0f172a;
+    color: #e2e8f0;
+}
+
+/* EFEITO HOVER */
+tr:hover {
+    background-color: #334155;
+    transition: 0.2s;
+}

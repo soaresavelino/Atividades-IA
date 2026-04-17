@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Agente Inteligente - Controle de Temperatura</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f2f2;
+            padding: 20px;
+        }
+
+        form {
+            background: white;
+            padding: 15px;
+            width: 320px;
+            border-radius: 8px;
+        }
+
+        table {
+            background: white;
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 5px;
+            text-align: center;
+        }
+
+        button {
+            margin-top: 10px;
+            padding: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Simulador de Agente - Ar Condicionado</h1>
+
+<!-- FORM PRINCIPAL -->
+<form method="POST">
+
+    <label>Temperatura Atual (Ta)</label><br>
+    <input type="number" name="Ta" step="0.1" required><br><br>
+
+    <label>Temperatura Desejada (Td)</label><br>
+    <input type="number" name="Td" step="0.1" required><br><br>
+
+    <label>Umidade (U)</label><br>
+    <input type="number" name="U" step="0.1" required><br><br>
+
+    <label>
+        <input type="checkbox" name="Presenca">
+        Presença no ambiente
+    </label><br><br>
+
+    <button type="submit">Executar Agente</button>
+
+</form>
+
+<br>
+
+<!-- RESET -->
+<form method="GET" action="/reset">
+    <button type="submit">Resetar Agente</button>
+</form>
+
+<hr>
+
+<h2>Resultado</h2>
+
+<p><strong>Ação:</strong> {{ resultado.acao }}</p>
+<p><strong>Estado ligado:</strong> {{ resultado.ligado }}</p>
+<p><strong>Margem de tolerância:</strong> {{ resultado.margem_tolerancia }}</p>
+<p><strong>Erro:</strong> {{ resultado.erro }}</p>
+<p><strong>Função objetivo:</strong> {{ resultado.funcao_objetivo }}</p>
+<p><strong>Taxa de variação:</strong> {{ resultado.taxa_variacao }}</p>
+<hr>
+
+<h2>Médias das Últimas 10 Execuções</h2>
+
+<p><strong>Erro médio:</strong> {{ resultado.medias.erro_medio }}</p>
+<p><strong>Energia média:</strong> {{ resultado.medias.energia_media }}</p>
+<p><strong>Taxa de variação média:</strong> {{ resultado.medias.taxa_variacao_media }}</p>
+
+<hr>
+
+<h2>Histórico (últimas 10 execuções)</h2>
+
+<table>
+    <tr>
+        <th>Ta</th>
+        <th>Td</th>
+        <th>U</th>
+        <th>Ação</th>
+        <th>Ligado</th>
+        <th>Margem</th>
+        <th>Função objetivo</th>
+    </tr>
+
+    {% for h in resultado.historico %}
+    <tr>
+        <td>{{ h.Ta }}</td>
+        <td>{{ h.Td }}</td>
+        <td>{{ h.U }}</td>
+        <td>{{ h.Acao }}</td>
+        <td>{{ h.Ligado }}</td>
+        <td>{{ h.MargemTolerancia }}</td>
+        <td>{{ h.funcao_objetivo }}</td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+</body>
+</html>
